@@ -1,0 +1,8 @@
+# Netlify builds the app on every push to main.
+# Set the player's first name under Site configuration > Environment variables: VITE_PLAYER_NAME
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

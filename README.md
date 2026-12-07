@@ -20,7 +20,7 @@ The number of entries in `STEPS` is the number of QR codes and puzzle pieces. Th
 Greetings use the player's first name if you set one, and generic wording otherwise. The name is kept out of the repo:
 
 - Locally, create `.env.local` with `VITE_PLAYER_NAME=Sam`. Git ignores it.
-- For GitHub Pages, add a repository variable `PLAYER_NAME` under **Settings > Secrets and variables > Actions > Variables**. The deploy workflow passes it to the build.
+- On Netlify, add `VITE_PLAYER_NAME` under **Site configuration > Environment variables**, then trigger a new deploy.
 
 ## Secret organizer links
 
@@ -41,9 +41,9 @@ npm run build    # production build in dist/
 
 ## Publish
 
-The workflow in `.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`. Turn it on once under **Settings > Pages > Source: GitHub Actions**. GitHub Pages from a private repository needs a paid GitHub plan. On a free plan, make the repo public (the codes are random, so the clues stay hard to guess) or deploy `dist/` to Netlify, Vercel or Cloudflare Pages.
+The app is hosted on Netlify at https://qr-puzzle-hunt.netlify.app/ and rebuilds on every push to `main` (settings in `netlify.toml`).
 
-After it's online, open `<your address>#print-k3m9` and print the cards from there. Cards printed for another address won't open this app.
+After any change to the tokens or the number of codes, reprint the cards from https://qr-puzzle-hunt.netlify.app/#print-k3m9. Cards printed for another address won't open this app.
 
 ## Notes
 

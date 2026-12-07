@@ -106,7 +106,7 @@ export const GIFT = "a brand-new iPhone 18 Pro Max in purple";
 /* The player's first name, used in greetings ("Happy birthday, Sam!").
    It is read from VITE_PLAYER_NAME so the name never has to live in the repo:
    - locally: put  VITE_PLAYER_NAME=Sam  in a file called .env.local (git ignores it)
-   - GitHub Pages: add a repository variable PLAYER_NAME (Settings > Secrets and variables > Actions > Variables)
+   - Netlify: Site configuration > Environment variables > VITE_PLAYER_NAME, then redeploy
    Leave it unset for generic wording ("Happy birthday!"). */
 export const PLAYER_NAME = (import.meta.env.VITE_PLAYER_NAME || "").trim();
 export const greet = (withName, without) => (PLAYER_NAME ? withName.replace("{name}", PLAYER_NAME) : without);
