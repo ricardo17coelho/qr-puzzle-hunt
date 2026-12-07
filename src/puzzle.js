@@ -15,7 +15,7 @@ export const confetti = Array.from({ length: 70 }, (_, i) => {
   const x = +(rnd() * W).toFixed(1), y = +(rnd() * H).toFixed(1), r = Math.round(rnd() * 360);
   return { x, y, r, dot: i % 3 === 0, color: COLORS[i % COLORS.length] };
 });
-export const LENSES = [[106, 62], [106, 96], [140, 79]];
+export const LENSES = [[100.5, 75], [100.5, 120], [145.5, 98]];
 
 /* about-square cells; wider rows on top when N doesn't divide evenly */
 const ROWS = Math.max(1, Math.round(Math.sqrt((N * H) / W)));
@@ -50,7 +50,7 @@ function piecePath({ r, c, x, y, w, h }) {
 /* which cell each code gives: shuffled, pieces showing the camera always come last */
 const cam = cells.map((_, i) => i).filter((i) => {
   const q = cells[i];
-  return q.x < 160 && q.x + q.w > 86 && q.y < 116 && q.y + q.h > 42; // the camera plateau
+  return q.x < 166 && q.x + q.w > 80 && q.y < 141 && q.y + q.h > 54; // the lenses
 });
 const order = cells.map((_, i) => i).filter((i) => !cam.includes(i));
 for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
