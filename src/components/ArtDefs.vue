@@ -1,5 +1,5 @@
 <script setup>
-/* The finished picture: an original purple phone (no brand marks) on a party background.
+/* The finished picture: an original purple phone illustration (no logos or brand marks) on a party background.
    Defined once as an SVG <symbol>; every puzzle piece shows a clipped window of it. */
 import { confetti, LENSES } from "../puzzle.js";
 import { greet } from "../hunt.config.js";
@@ -11,6 +11,19 @@ import { greet } from "../hunt.config.js";
       <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6ad8" /><stop offset="1" stop-color="#6a3aa8" /></linearGradient>
       <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77be0" /><stop offset="1" stop-color="#7444b5" /></linearGradient>
       <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc93f" /><stop offset="1" stop-color="#ff5d73" /></linearGradient>
+      <linearGradient id="ti" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4f3e66" /><stop offset=".04" stop-color="#c9b8e6" /><stop offset=".1" stop-color="#7a659a" />
+        <stop offset=".5" stop-color="#8f7bb0" /><stop offset=".9" stop-color="#6c5889" /><stop offset=".96" stop-color="#d6c8ee" /><stop offset="1" stop-color="#4a3a60" />
+      </linearGradient>
+      <linearGradient id="ti-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e3052" /><stop offset=".5" stop-color="#c3b2de" /><stop offset="1" stop-color="#4a3a60" /></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#a587d2" /><stop offset=".55" stop-color="#8462b8" /><stop offset="1" stop-color="#6c4c9e" /></linearGradient>
+      <radialGradient id="frost" cx=".3" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22" /><stop offset=".6" stop-color="#fff" stop-opacity=".04" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".42" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".09" /><stop offset=".6" stop-color="#fff" stop-opacity="0" /></linearGradient>
+      <linearGradient id="plateau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79ce0" /><stop offset=".5" stop-color="#9474c6" /><stop offset="1" stop-color="#7a59ad" /></linearGradient>
+      <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe6ff" /><stop offset=".45" stop-color="#9d8bbb" /><stop offset=".55" stop-color="#6d5d86" /><stop offset="1" stop-color="#d9ccef" /></linearGradient>
+      <radialGradient id="lensglass" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2e2d55" /><stop offset=".55" stop-color="#14122a" /><stop offset="1" stop-color="#050409" /></radialGradient>
+      <radialGradient id="iris" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#4b3f8a" /><stop offset=".7" stop-color="#1d1838" /><stop offset="1" stop-color="#0a0814" /></radialGradient>
+      <radialGradient id="flash" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fffbe8" /><stop offset=".6" stop-color="#f4e3b0" /><stop offset="1" stop-color="#cbb57c" /></radialGradient>
       <symbol id="art" viewBox="0 0 300 400">
       <rect width="300" height="400" fill="#ecdcff" />
       <circle cx="40" cy="330" r="90" fill="#ffb3c0" />
@@ -24,24 +37,56 @@ import { greet } from "../hunt.config.js";
           <rect v-else :x="c.x" :y="c.y" width="7" height="3.5" rx="1" :fill="c.color" :transform="`rotate(${c.r} ${c.x} ${c.y})`" />
         </template>
       </g>
-      <rect x="88" y="58" width="144" height="300" rx="28" fill="#24113a" opacity=".28" />
-      <rect x="225" y="112" width="5" height="40" rx="2" fill="#5a2d91" />
-      <rect x="70" y="100" width="5" height="22" rx="2" fill="#5a2d91" />
-      <rect x="70" y="130" width="5" height="34" rx="2" fill="#5a2d91" />
-      <rect x="70" y="170" width="5" height="34" rx="2" fill="#5a2d91" />
-      <rect x="74" y="44" width="152" height="304" rx="28" fill="url(#pg)" stroke="#4b2380" stroke-width="2.5" />
-      <rect x="78" y="48" width="144" height="296" rx="25" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" />
-      <path d="M150 48 L222 48 L222 140 Z" fill="#fff" opacity=".07" />
-      <rect x="88" y="58" width="76" height="76" rx="20" fill="url(#cg)" stroke="#5a2d91" stroke-width="2" />
-      <rect x="90" y="60" width="72" height="72" rx="18" fill="none" stroke="#fff" stroke-opacity=".4" />
-      <g v-for="([x, y], i) in LENSES" :key="'l' + i">
-        <circle :cx="x" :cy="y" r="15" fill="#3a1d5c" stroke="#8d62c9" stroke-width="2" />
-        <circle :cx="x" :cy="y" r="9.5" fill="#120a1c" />
-        <circle :cx="x" :cy="y" r="5" fill="#2b2050" />
-        <circle :cx="x - 3.5" :cy="y - 3.5" r="2.4" fill="#fff" opacity=".8" />
+      <!-- soft contact shadow, built from stacked translucent shapes (no blur filters: cheap on phones) -->
+      <g fill="#2a1145">
+        <rect x="79" y="38" width="152" height="314" rx="29" opacity=".05" />
+        <rect x="78" y="35" width="150" height="313" rx="28" opacity=".07" />
+        <rect x="77" y="33" width="149" height="313" rx="27" opacity=".09" />
       </g>
-      <circle cx="148" cy="76" r="5" fill="#fff3c4" stroke="#5a2d91" stroke-width="1.5" />
-      <circle cx="148" cy="116" r="3.5" fill="#2a1640" />
+      <!-- side buttons (on the frame edge) -->
+      <rect x="72.6" y="86" width="3" height="16" rx="1.4" fill="url(#ti-v)" />
+      <rect x="72.6" y="112" width="3" height="28" rx="1.4" fill="url(#ti-v)" />
+      <rect x="72.6" y="146" width="3" height="28" rx="1.4" fill="url(#ti-v)" />
+      <rect x="224.4" y="122" width="3" height="42" rx="1.4" fill="url(#ti-v)" />
+      <rect x="224.6" y="208" width="2.6" height="24" rx="1.2" fill="#3f2f55" />
+      <!-- titanium frame -->
+      <rect x="75" y="30" width="150" height="315" rx="27" fill="url(#ti)" />
+      <rect x="75.6" y="30.6" width="148.8" height="313.8" rx="26.5" fill="none" stroke="#f1e9ff" stroke-opacity=".55" stroke-width=".8" />
+      <!-- antenna lines -->
+      <g fill="#cfc2e3" opacity=".9">
+        <rect x="75" y="64" width="1.4" height="3" /><rect x="223.6" y="64" width="1.4" height="3" />
+        <rect x="75" y="306" width="1.4" height="3" /><rect x="223.6" y="306" width="1.4" height="3" />
+        <rect x="104" y="343.6" width="3" height="1.4" /><rect x="193" y="30" width="3" height="1.4" />
+      </g>
+      <!-- frosted glass back -->
+      <rect x="78.2" y="33.2" width="143.6" height="308.6" rx="24" fill="url(#glass)" />
+      <rect x="78.2" y="33.2" width="143.6" height="308.6" rx="24" fill="url(#frost)" />
+      <rect x="78.2" y="33.2" width="143.6" height="308.6" rx="24" fill="url(#sheen)" />
+      <rect x="78.7" y="33.7" width="142.6" height="307.6" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".7" />
+      <!-- camera plateau -->
+      <rect x="86" y="42" width="74" height="74" rx="17" fill="#2a1a40" opacity=".22" transform="translate(1 1.6)" />
+      <rect x="86" y="42" width="74" height="74" rx="17" fill="url(#plateau)" />
+      <rect x="86.5" y="42.5" width="73" height="73" rx="16.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".8" />
+      <g v-for="([x, y], i) in LENSES" :key="'l' + i">
+        <circle :cx="x" :cy="y + 1.2" r="15.4" fill="#24133a" opacity=".35" />
+        <circle :cx="x" :cy="y" r="15.2" fill="url(#ring)" />
+        <circle :cx="x" :cy="y" r="13.6" fill="#17111f" />
+        <circle :cx="x" :cy="y" r="12.2" fill="none" stroke="#4a4160" stroke-width=".6" />
+        <circle :cx="x" :cy="y" r="11" fill="url(#lensglass)" />
+        <circle :cx="x" :cy="y" r="7.2" fill="none" stroke="#3d3a66" stroke-width="1" />
+        <circle :cx="x" :cy="y" r="5" fill="url(#iris)" />
+        <circle :cx="x" :cy="y" r="2.2" fill="#05040a" />
+        <path :d="`M${x - 8} ${y - 3} A9 9 0 0 1 ${x + 2} ${y - 8.6}`" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round" />
+        <circle :cx="x - 4" :cy="y - 4.2" r="1.6" fill="#fff" opacity=".85" />
+        <circle :cx="x + 4.6" :cy="y + 4.4" r="1.1" fill="#8fb6ff" opacity=".55" />
+      </g>
+      <!-- flash, LiDAR, microphone -->
+      <circle cx="141" cy="57" r="5.4" fill="url(#ring)" />
+      <circle cx="141" cy="57" r="4.2" fill="url(#flash)" />
+      <circle cx="141" cy="101" r="5" fill="url(#ring)" />
+      <circle cx="141" cy="101" r="3.8" fill="#121018" />
+      <circle cx="140" cy="100" r="1.2" fill="#fff" opacity=".35" />
+      <circle cx="124" cy="79" r="1.1" fill="#2b2238" />
       <text x="150" y="384" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="24" fill="#24113a">{{ greet("Happy birthday, {name}!", "Happy birthday!") }}</text>
     </symbol>
     </defs>

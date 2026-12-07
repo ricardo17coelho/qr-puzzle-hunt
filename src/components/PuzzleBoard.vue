@@ -27,6 +27,8 @@ function styleFor(p) {
       <div v-for="p in shown" :key="p.k" class="pc" :class="{ new: p.k === fresh }" :style="styleFor(p)">
         <PuzzlePiece :piece="p" />
       </div>
+      <!-- once assembled, lay the uncut picture on top so no seams remain -->
+      <svg v-if="assembled" class="whole" viewBox="0 0 300 400" aria-hidden="true"><use href="#art" width="300" height="400" /></svg>
     </div>
   </section>
 </template>
